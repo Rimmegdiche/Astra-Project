@@ -1,67 +1,81 @@
-import Image from "next/image";
+﻿"use client";
+
+import { useState, type CSSProperties } from "react";
+import { Aperture, RotateCcw, SlidersHorizontal } from "lucide-react";
+
+const colors = [
+  { name: "Carbone", value: "#37383c", ink: "#f2eee9" },
+  { name: "Craie", value: "#e9e0d0", ink: "#28262e" },
+  { name: "Lavande", value: "#a391c9", ink: "#241b34" },
+  { name: "Forêt", value: "#476454", ink: "#f2eee9" },
+  { name: "Argile", value: "#ad6557", ink: "#201719" },
+];
 
 export default function Home() {
+  const [color, setColor] = useState(colors[0]);
+  const [side, setSide] = useState<"front" | "back">("front");
+  const [print, setPrint] = useState({ front: "ASTRA", back: "" });
+
+  function reset() {
+    setColor(colors[0]);
+    setSide("front");
+    setPrint({ front: "ASTRA", back: "" });
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+    <div className="site">
+      <header className="masthead">
+        <div className="wordmark"><Aperture size={26} aria-hidden="true" /> ASTRA<span>®</span></div>
+        <span>Atelier de personnalisation</span>
+      </header>
+      <main className="studio">
+        <section className="intro" aria-labelledby="title">
+          <h1 id="title">Le hoodie<span>.</span></h1>
+          <p>Choisissez votre couleur. Signez votre pièce.</p>
+        </section>
+        <div className="workspace">
+          <section className="preview" aria-label="Aperçu du hoodie">
+            <div className="preview-header"><span>Aperçu du design</span><span>{color.name}</span></div>
+            <div className="garment-area">
+              <div className="garment" data-side={side} role="img"
+                aria-label={`Hoodie ${color.name}, vue ${side === "front" ? "avant" : "arrière"}${print[side] ? `, texte ${print[side]}` : ""}`}
+                style={{ "--fabric": color.value, "--ink": color.ink } as CSSProperties}>
+                <div className="hoodie sleeve left" />
+                <div className="hoodie sleeve right" />
+                <div className="hoodie torso" />
+                <div className="hoodie hood" />
+                {side === "front" && <>
+                  <div className="hood-opening" />
+                  <div className="cord left" /><div className="cord right" />
+                  <div className="pocket" />
+                </>}
+                <div className="print">{print[side]}</div>
+              </div>
+            </div>
+            <div className="views" role="group" aria-label="Vue du hoodie">
+              <button aria-pressed={side === "front"} onClick={() => setSide("front")}>Devant</button>
+              <button aria-pressed={side === "back"} onClick={() => setSide("back")}>Dos</button>
+            </div>
+          </section>
+          <section className="settings" aria-labelledby="settings-title">
+            <div className="panel-title"><SlidersHorizontal size={19} aria-hidden="true" /><h2 id="settings-title">Personnalisation</h2></div>
+            <fieldset>
+              <legend>Couleur du tissu</legend>
+              <div className="swatches">
+                {colors.map((option) => (
+                  <button key={option.name} aria-label={option.name} title={option.name} aria-pressed={option === color}
+                    style={{ background: option.value }} onClick={() => setColor(option)} />
+                ))}
+              </div>
+            </fieldset>
+            <div className="text-field">
+              <label htmlFor="print">Texte {side === "front" ? "devant" : "au dos"}</label>
+              <input id="print" value={print[side]} maxLength={24} placeholder="Votre texte"
+                onChange={(event) => setPrint({ ...print, [side]: event.target.value })} />
+              <span>{print[side].length}/24</span>
+            </div>
+            <button className="reset" onClick={reset}><RotateCcw size={16} aria-hidden="true" /> Réinitialiser</button>
+          </section>
         </div>
       </main>
     </div>
