@@ -84,3 +84,31 @@ button { cursor: pointer; }
   .workspace { grid-template-columns: 1fr; }
   .settings { padding: 20px; }
 }
+
+:root { background: #faf9f6; color: #171717; }
+.menu, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.menu a { display: inline-flex; align-items: center; gap: 6px; }
+.hero { background: #171717; color: white; border-radius: 22px; padding: clamp(26px, 7vw, 86px); }
+.hero h1 { font-size: clamp(3rem, 9vw, 8rem); line-height: .92; letter-spacing: -.075em; font-weight: 850; }
+.hero p { margin: 1.5rem 0; }
+.primary { display: inline-flex; justify-content: center; border-radius: 8px; background: #d9c8b0; color: #171717; padding: .65rem 1rem; font-weight: 700; }
+.primary:hover { background: #cbb699; }
+.store-section { display: grid; gap: 16px; margin-bottom: 30px; }
+.hero + .store-section { margin-top: 35px; }
+.store-section h1, .store-section > h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 800; }
+.store-section article h2, .store-section article h3 { font-size: 1.2rem; font-weight: 750; }
+.store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.store-section input, .store-section select, .settings select { border: 1px solid #c8c3cd; border-radius: 8px; padding: 8px; }
+.store-section details { border-bottom: 1px solid #ddd9d2; padding: 12px 0; }
+.store-section summary { cursor: pointer; font-weight: 650; }
+@media (max-width: 720px) { .masthead { align-items: flex-start; flex-direction: column; } }
+
+.auth { max-width: 550px; }
+.auth input:not([type="checkbox"]) { display: block; width: 100%; margin-top: 6px; }
+.auth .settings { gap: 16px; }
+.auth a { text-decoration: underline; }
+.print canvas { max-width: 100%; height: auto !important; }
+.garment[data-side="left"] .print { inset: 55% 75% auto 11%; rotate: -70deg; }
+.garment[data-side="right"] .print { inset: 55% 11% auto 75%; rotate: 70deg; }
+.views { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
+.views button { padding-inline: 12px; }
