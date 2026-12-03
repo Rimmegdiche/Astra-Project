@@ -1,3 +1,4 @@
+import { privateMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
@@ -16,6 +17,8 @@ async function Confirmation({ params }: { params: Promise<{ id: string }> }) {
   if (!order) notFound();
   return <><p>Commande enregistrée sous la référence {order.id}.</p><p>À payer à la livraison {money(order.total_millimes)}</p></>;
 }
+
+export const metadata = privateMetadata("Confirmation de commande", "Consultez la confirmation de votre commande.");
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return <main className="studio store-section"><h1>Confirmation de commande</h1><Suspense fallback={<p>Chargement…</p>}><Confirmation params={params} /></Suspense></main>;

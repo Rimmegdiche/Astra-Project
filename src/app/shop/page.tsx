@@ -1,4 +1,6 @@
-﻿import { Suspense } from "react";
+import { publicMetadata } from "@/lib/seo-data";
+import { WebPageSchema } from "@/components/web-page-schema";
+import { Suspense } from "react";
 import { loadCatalog } from "@/lib/shop-data";
 import CatalogView from "./catalog-view";
 
@@ -8,6 +10,8 @@ async function Catalog() {
   return <CatalogView demo={demo} products={products} />;
 }
 
+export const generateMetadata = publicMetadata("/shop");
+
 export default function Shop() {
-  return <Suspense fallback={<main className="studio" role="status">Chargement de la collection…</main>}><Catalog /></Suspense>;
+  return <><WebPageSchema path="/shop" /><Suspense fallback={<main className="studio" role="status">Chargement de la collection…</main>}><Catalog /></Suspense></>;
 }

@@ -1,3 +1,4 @@
+import { privateMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -27,6 +28,8 @@ async function Orders() {
     </article>
   ))}</div>;
 }
+
+export const metadata = privateMetadata("Mes commandes", "Consultez votre historique de commandes.");
 
 export default function Page() {
   return <main className="studio store-section"><h1>Mes commandes</h1><Suspense fallback={<p>Chargement…</p>}><Orders /></Suspense></main>;

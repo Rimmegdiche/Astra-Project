@@ -112,3 +112,9 @@ button { cursor: pointer; }
 .garment[data-side="right"] .print { inset: 55% 11% auto 75%; rotate: 70deg; }
 .views { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
 .views button { padding-inline: 12px; }
+.product-photo { width: min(100%, 640px); height: auto; aspect-ratio: 1200 / 630; object-fit: contain; }
+.store-grid h2 a, .store-grid h3 a { text-decoration: underline; text-underline-offset: 3px; }
+.seo-table { overflow-x: auto; }
+.seo-table table { width: 100%; text-align: left; }
+.seo-table :is(th, td) { padding: 8px; border-bottom: 1px solid #ddd9d2; }
+.seo-table a { text-decoration: underline; }

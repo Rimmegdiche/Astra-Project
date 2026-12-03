@@ -7,17 +7,19 @@ import { money, unitPrice, type Product } from "@/lib/catalog";
 
 const subscribe = () => () => {};
 
-export default function CartView({ products }: { products: Product[] }) {
+export default function CartView({ products, aliases }: { products: Product[]; aliases: Record<string, string> }) {
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const { lines, remove, setQuantity } = useCart();
+  const find = (id: string) => products.find((item) => item.id === id)
+    ?? products.find((item) => item.id === aliases[id]);
   const entries = lines.flatMap((line) => {
-    const product = products.find((item) => item.id === line.productId);
+    const product = find(line.productId);
     return product ? [{ line, product, total: unitPrice(product.price, line.print) * line.quantity }] : [];
   });
 
   return <main className="studio store-section">
     <h1>Votre panier</h1>
-    {ready && lines.length > entries.length && <div><p>Des articles sont devenus indisponibles.</p>{lines.filter((line) => !products.some((product) => product.id === line.productId)).map((line) => <button key={line.id} className="reset" onClick={() => remove(line.id)}>Retirer {line.productId}</button>)}</div>}
+    {ready && lines.length > entries.length && <div><p>Des articles sont devenus indisponibles.</p>{lines.filter((line) => !find(line.productId)).map((line) => <button key={line.id} className="reset" onClick={() => remove(line.id)}>Retirer {line.productId}</button>)}</div>}
     {!ready ? <p role="status">Chargement du panier…</p> : !entries.length ? <p>Votre panier est vide. <Link href="/shop">Découvrir les modèles</Link></p> : <>
       {entries.map(({ line, product, total }) => <article key={line.id} className="settings">
         <h2>{product.name}</h2><p>{line.color} · {line.size}</p>

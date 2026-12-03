@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+import { privateMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { serverSupabase } from "@/lib/supabase/server";
@@ -27,6 +28,8 @@ async function AccountContent() {
     </div>
   </>;
 }
+
+export const metadata = privateMetadata("Mon compte", "Accédez à votre compte Astra Studio.");
 
 export default function Account() {
   return <main className="studio store-section"><h1>Mon compte</h1><Suspense fallback={<p>Chargement du compte…</p>}><AccountContent /></Suspense></main>;

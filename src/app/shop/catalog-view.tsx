@@ -20,7 +20,7 @@ export default function CatalogView({ products, demo }: { products: Product[]; d
       </select></label>
     </div>
     {result.length ? <div className="store-grid">{result.map((product) => <article className="settings" key={product.id}>
-      <h2>{product.name}</h2><p>{product.description}</p><strong>{money(product.price)}</strong>
+      <h2>{demo ? product.name : <Link href={`/shop/${encodeURIComponent(product.id)}`}>{product.name}</Link>}</h2><p>{product.description}</p><strong>{money(product.price)}</strong>
       <Link className="primary" href={`/studio?modele=${product.id}`}>Personnaliser</Link>
     </article>)}</div> : <p>Aucun modèle ne correspond à votre recherche.</p>}
   </main>;

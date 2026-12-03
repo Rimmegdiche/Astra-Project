@@ -1,8 +1,10 @@
+import { privateMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { money } from "@/lib/catalog";
 import { serverSupabase } from "@/lib/supabase/server";
+import { SeoManagement } from "./seo-management";
 
 async function AdminContent() {
   const client = await serverSupabase();
@@ -33,8 +35,11 @@ async function AdminContent() {
           </article>
         ))}</div>}
     </section>
+    <SeoManagement client={client} />
   </>;
 }
+
+export const metadata = privateMetadata("Administration", "Gérez la boutique Astra Studio.");
 
 export default function Admin() {
   return <main className="studio store-section"><h1>Administration</h1><Suspense fallback={<p>Chargement des statistiques…</p>}><AdminContent /></Suspense></main>;

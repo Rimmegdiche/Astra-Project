@@ -1,6 +1,3 @@
-alter table public.orders add column delivery jsonb not null default '{}';
-alter table public.orders add constraint orders_request unique (owner_id, request_id);
-
 create function public.place_cash_order(p_request uuid, p_delivery jsonb, p_lines jsonb)
 returns uuid language plpgsql security definer set search_path = ''
 as $$
